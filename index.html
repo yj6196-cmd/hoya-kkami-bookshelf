@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>나의 전용 웹서고 · 호야와 까미</title>
+<style>
+/*
+  이 화면이 될 수 있었던 것 셋 —
+  1) 한지 병풍에 족자를 하나씩 걸어 둔 서재: 크림빛 종이와 먹 글씨, 좌우로 펼쳐지는 병풍.
+  2) 단청 처마 밑 책꽂이: 먹빛 기둥과 선홍(丹)·쪽빛(靑) 단청.
+  3) 조선 민화 「책거리도」의 시렁: 책·도자기·과일·붓을 나무 시렁에 올려 놓은 그림.   ← 이것
+
+  고른 까닭: '나의 전용 웹서고'라는 말이 곧 책거리도의 세계다 — 서가 자체가 그림이고,
+  책은 앞표지를 보이며 시렁에 기대어 선다. 9~20권 자리는 아직 빈 책등으로 남겨 두어
+  스무 권이 다 찰 날을 보여 준다.
+
+  바탕: 누렇게 바랜 한지(#f3e6cb) / 시렁: 감나무 결(#a2703a → #5f3a1a)
+  글씨: 먹빛(#2b1f14) / 도장: 주칠(#a9331f), 청자빛(#2e5b50)·황토빛(#8a6212)은 책 상태 표시에만
+  놓는 법: 두 나무 기둥 사이로 시렁이 가로로 걸리고, 책은 시렁 위에 앞표지를 보이며 서며,
+  시렁 끝 빈 자리에는 9~20권의 빈 책등 열둘이 같은 높이로 나란히 선다.
+*/
+
+:root{
+  --f-disp: "Hahmlet", "Pretendard", serif;
+  --f-body: "Pretendard", system-ui, -apple-system, sans-serif;
+  --f-stamp: "Jua", "Pretendard", sans-serif;
+
+  --hanji:#f3e6cb;
+  --hanji-hi:#fbf4e2;
+  --hanji-lo:#e2cfa8;
+  --ink:#2b1f14;
+  --ink-2:#5d4a35;
+  --ink-3:#73604a;
+  --paper-line: rgba(70,50,25,.22);
+  --wood:#9a6631;
+  --wood-l:#c08c52;
+  --wood-d:#5c3818;
+  --wood-deep:#40260f;
+  --seal:#a9331f;
+  --seal-tx:#fff7e8;
+  --jade:#2e5b50;
+  --plate-tx:#f4f0e0;
+  --ochre:#8a6212;
+  --illus-tx:#fff7e8;
+  --focus:#2a4a70;
+  --shadow: rgba(60,40,15,.34);
+  --sp-a:#ece0c3; --sp-b:#e3e4cf; --sp-c:#eddccb; --sp-d:#dde3d8;
+  --btn-bg:#33241a; --btn-tx:#f8eed8;
+  --bundle-line: rgba(122,82,38,.5);
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --hanji:#1e1710;
+    --hanji-hi:#2a2016;
+    --hanji-lo:#15100a;
+    --ink:#f2e4c8;
+    --ink-2:#cbb795;
+    --ink-3:#a69378;
+    --paper-line: rgba(240,220,180,.2);
+    --wood:#6f4a22;
+    --wood-l:#93683a;
+    --wood-d:#3c2710;
+    --wood-deep:#2a1a09;
+    --seal:#d45a41;
+    --seal-tx:#1b120a;
+    --jade:#6fb3a2;
+    --plate-tx:#0f1a17;
+    --ochre:#d3a94a;
+    --illus-tx:#1b130a;
+    --focus:#93b4e4;
+    --shadow: rgba(0,0,0,.6);
+    --sp-a:#2b2118; --sp-b:#23261f; --sp-c:#2a2019; --sp-d:#1e241e;
+    --btn-bg:#ecd9b6; --btn-tx:#24170d;
+    --bundle-line: rgba(211,169,74,.42);
+  }
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+html,body{ margin:0; }
+html.locked, html.locked body{ overflow:hidden; }
+
+body{
+  font-family: var(--f-body);
+  font-size:16px;
+  line-height:1.5;
+  color: var(--ink);
+  background-color: var(--hanji);
+  background-image:
+    radial-gradient(120% 70% at 50% -10%, var(--hanji-hi) 0%, rgba(0,0,0,0) 62%),
+    radial-gradient(95% 60% at 115% 105%, var(--hanji-lo) 0%, rgba(0,0,0,0) 62%),
+    repeating-linear-gradient(104deg, rgba(120,84,38,.05) 0 1px, rgba(0,0,0,0) 1px 6px),
+    repeating-linear-gradient(14deg, rgba(255,255,255,.1) 0 1px, rgba(0,0,0,0) 1px 9px);
+  min-height:100dvh;
+  overflow-x:hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection{ background: var(--seal); color: var(--seal-tx); }
+:focus-visible{ outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+[hidden]{ display:none !important; }
+
+.room{
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 22px 16px calc(38px + env(safe-area-inset-bottom));
+}
+
+/* ───────── 상단 머리 ───────── */
+.mast{ text-align:center; padding: 8px 4px 16px; }
+.mast h1{
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px;
+  margin:0;
+  font-family: var(--f-disp);
+  font-weight: 800;
+  font-size: clamp(28px, 7.4vw, 42px);
+  line-height:1.15;
+  letter-spacing: -.01em;
+}
+.mast-seal{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  width:36px; height:36px; border-radius:5px;
+  background: var(--seal); color: var(--seal-tx);
+  font-family: var(--f-stamp); font-size:13px; line-height:1;
+  writing-mode: vertical-rl; text-orientation: upright;
+  transform: rotate(4deg);
+  box-shadow: 0 2px 4px rgba(60,15,5,.35), inset 0 0 0 2px rgba(255,240,220,.34);
+}
+.mast-sub{
+  margin: 9px 0 0;
+  font-size: clamp(13.5px, 3.4vw, 16px);
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.tally{
+  margin: 13px auto 0; max-width: 36em;
+  font-size: clamp(12.5px, 3.1vw, 14px);
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.tally b{ color: var(--ink); font-weight:600; }
+.tally i{ font-style:normal; color: var(--ink-3); padding:0 2px; }
+
+/* ───────── 책장(서고) ───────── */
+/* 묶음 표찰 — 1~4권 + 컬러링북 Vol. 1처럼 여러 시렁을 하나로 묶는 제목 패 */
+.bundle{ margin: 24px 0 0; }
+.bundle:first-child{ margin-top: 0; }
+.bundle-hd{
+  margin: 0 2px;
+  padding: 9px 12px 8px;
+  text-align:center;
+  border: 1.5px solid var(--bundle-line);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255,250,236,.55), rgba(255,250,236,0) 70%), var(--hanji-hi);
+  box-shadow: 0 5px 12px -9px var(--shadow), inset 0 0 0 3px rgba(255,248,230,.28);
+}
+.bundle-hd h2{
+  margin:0;
+  font-family: var(--f-disp); font-weight: 800;
+  font-size: clamp(16px, 4.2vw, 20px); line-height:1.3;
+  color: var(--ink); word-break: keep-all;
+}
+.bundle-hd h2 .dot{ color: var(--seal); padding: 0 2px; }
+.bundle-hd p{
+  margin: 3px 0 0;
+  font-size: clamp(11.5px, 3vw, 13px); line-height:1.45;
+  color: var(--ink-2); word-break: keep-all;
+}
+@media (prefers-color-scheme: dark){
+  .bundle-hd{
+    background: linear-gradient(180deg, rgba(255,240,210,.08), rgba(255,240,210,0) 70%), var(--hanji-hi);
+    box-shadow: 0 5px 12px -9px var(--shadow), inset 0 0 0 3px rgba(255,240,210,.06);
+  }
+}
+
+.case{
+  position: relative;
+  margin: 10px 0 0;
+  padding: 4px 15px 0;
+}
+.case::before, .case::after{
+  content:""; position:absolute; top:0; bottom:-4px; width:13px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--wood-deep), var(--wood) 42%, var(--wood-l) 76%, var(--wood-d));
+  box-shadow: 0 4px 12px -4px var(--shadow), inset 0 0 0 1px rgba(0,0,0,.12);
+  pointer-events:none;
+}
+.case::before{ left:0; }
+.case::after{ right:0; }
+
+.tier{ padding: 0; }
+.row{
+  --row-gap: 12px;
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap: 16px var(--row-gap);
+  align-items: flex-end;
+  padding: 16px 4px 0;
+}
+
+.book{
+  -webkit-appearance:none; appearance:none;
+  position:relative; display:flex; flex-direction:column; gap:7px;
+  padding:0; margin:0; border:0; background:none; color:inherit; font:inherit;
+  text-align:center; cursor:pointer; min-height:44px;
+  flex: 1 1 0; min-width: 0;
+  max-width: calc((100% - 2 * var(--row-gap, 12px)) / 3);
+  -webkit-tap-highlight-color: transparent;
+}
+.book .cover{
+  position:relative; display:block; aspect-ratio:1/1;
+  border-radius: 3px 5px 5px 3px;
+  transition: transform .14s ease, box-shadow .14s ease;
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 13px 16px -10px var(--shadow), 0 3px 0 rgba(60,40,15,.16);
+}
+.book .cover img{
+  display:block; width:100%; height:100%; object-fit:cover;
+  border-radius: inherit; pointer-events:none;
+}
+.book .cover::before{
+  content:""; position:absolute; left:0; top:2px; bottom:2px; width:7px; z-index:2;
+  border-radius: 3px 0 0 3px; pointer-events:none;
+  background: linear-gradient(90deg, rgba(35,20,6,.42), rgba(35,20,6,.06) 60%, rgba(0,0,0,0));
+}
+.book .no{
+  position:absolute; left:5px; bottom:5px; z-index:3;
+  font-family: var(--f-stamp); font-size: clamp(11.5px, 2.9vw, 14px); line-height:1;
+  padding: 5px 6px 4px; border-radius:3px;
+  background: var(--hanji-hi); color: var(--ink);
+  border: 1px solid var(--paper-line);
+  box-shadow: 0 1px 3px rgba(0,0,0,.28);
+}
+.stamp{
+  display:inline-block; font-family: var(--f-stamp); font-weight:400;
+  font-size: clamp(11px, 2.6vw, 13px); line-height:1.12; letter-spacing:.01em;
+  padding: 4px 7px 3px; border-radius:4px;
+  background: var(--st-bg, var(--seal)); color: var(--st-tx, var(--seal-tx));
+  box-shadow: 0 1px 3px rgba(0,0,0,.28);
+  transform: rotate(-5deg);
+  white-space: nowrap;
+}
+.book .stamp{ position:absolute; right:5px; bottom:5px; z-index:3; }
+.tone-live{ --st-bg: var(--seal); --st-tx: var(--seal-tx); }
+.tone-plate{ --st-bg: var(--jade); --st-tx: var(--plate-tx); }
+.tone-illus{ --st-bg: var(--ochre); --st-tx: var(--illus-tx); }
+
+.book .ko{
+  font-family: var(--f-disp); font-weight:700;
+  font-size: clamp(13px, 3.4vw, 18px); line-height:1.3;
+  color: var(--ink); word-break: keep-all;
+}
+.book .st{
+  font-size: clamp(11px, 2.8vw, 13px); line-height:1.35;
+  color: var(--ink-2); word-break: keep-all;
+}
+.book .link-tag{
+  align-self:center; display:inline-block;
+  margin-top:-2px; padding: 3px 8px 2px;
+  border-radius: 999px;
+  background: var(--jade); color: var(--plate-tx);
+  font-family: var(--f-stamp); font-weight:400;
+  font-size: clamp(10.5px, 2.6vw, 12.5px); line-height:1.25;
+  letter-spacing:.01em;
+  box-shadow: 0 1px 3px rgba(0,0,0,.22);
+  white-space: nowrap; word-break: keep-all;
+}
+.book:active .cover{ transform: translateY(3px) scale(.985); }
+.book:active{ transform: translateY(1px); }
+
+.plank{
+  position:relative; display:flex; align-items:center;
+  min-height: 20px; margin: 12px -7px 16px; padding: 2px 11px;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(180deg, var(--wood-l) 0%, var(--wood) 36%, var(--wood-d) 100%);
+  box-shadow: 0 7px 11px -5px var(--shadow), inset 0 1px 0 rgba(255,235,200,.4), inset 0 -2px 0 rgba(30,18,5,.35);
+}
+.plank h3{
+  margin:0;
+  font-family: var(--f-body); font-weight:600;
+  font-size: 11px; letter-spacing:.08em;
+  color: rgba(255,242,220,.85);
+  white-space: nowrap; overflow:hidden; text-overflow: ellipsis;
+}
+@media (prefers-color-scheme: dark){
+  .plank h3{ color: rgba(250,236,208,.82); }
+}
+
+/* 빈 책등 9~20 */
+.spines{
+  display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap:4px;
+  align-items:end; padding: 18px 3px 0;
+}
+.spine{
+  height: clamp(90px, 23vw, 118px);
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  padding: 7px 0 4px;
+  border:1px solid var(--paper-line); border-radius: 2px 2px 1px 1px;
+  box-shadow: inset -4px 0 0 rgba(60,40,15,.07), 0 6px 8px -6px var(--shadow);
+  color: var(--ink-2);
+}
+.spine b{
+  font-family: var(--f-stamp); font-weight:400;
+  font-size: clamp(10px, 2.5vw, 13px); line-height:1;
+}
+.spine span{
+  writing-mode: vertical-rl; text-orientation: upright;
+  font-size: clamp(9.5px, 2.4vw, 12.5px); line-height:1.12; font-weight:600;
+  letter-spacing: .04em; white-space: nowrap;
+}
+.spine:nth-child(4n+1){ background: var(--sp-a); }
+.spine:nth-child(4n+2){ background: var(--sp-b); }
+.spine:nth-child(4n+3){ background: var(--sp-c); }
+.spine:nth-child(4n+4){ background: var(--sp-d); }
+
+/* 20권 로드맵 접기 */
+.road{
+  margin: 2px 4px 0;
+  border-top: 1px solid var(--paper-line);
+  border-bottom: 1px solid var(--paper-line);
+}
+.road summary{
+  list-style:none; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  min-height:48px; padding: 10px 4px; cursor:pointer;
+  font-family: var(--f-disp); font-weight:700;
+  font-size: clamp(14px, 3.6vw, 17px); color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.road summary::-webkit-details-marker{ display:none; }
+.road summary .plus{
+  flex:none; font-family: var(--f-body); font-weight:500; font-size:20px; line-height:1; color: var(--ink-2);
+  transition: transform .18s ease;
+}
+.road[open] summary .plus{ transform: rotate(45deg); }
+.road ol{ list-style:none; margin: 0; padding: 0 4px 12px; }
+.road li{
+  display:grid; grid-template-columns: 2.2em minmax(0,1fr) auto; gap: 8px; align-items: baseline;
+  padding: 8px 2px; border-top: 1px dashed var(--paper-line);
+  font-size: clamp(13px, 3.3vw, 15px);
+}
+.road li .n{ font-family: var(--f-stamp); color: var(--ink-3); font-size:.92em; }
+.road li b{ font-family: var(--f-disp); font-weight:600; color: var(--ink); min-width:0; overflow-wrap:anywhere; }
+.road li .t{ color: var(--ink-2); font-size:.88em; white-space:nowrap; }
+.road .src{ margin: 2px 4px 12px; font-size:12px; color: var(--ink-3); }
+
+/* 꼬리말 */
+.foot{
+  margin: 22px auto 0; text-align:center;
+  color: var(--ink-2); font-size: clamp(12.5px, 3.2vw, 13.5px); line-height:1.75;
+  word-break: keep-all;
+}
+.foot .tag{
+  margin: 0 0 3px;
+  font-family: var(--f-disp); font-style: italic; font-weight:500;
+  font-size: clamp(15px, 3.8vw, 17px); color: var(--ink-2);
+}
+
+/* ───────── 가리개 & 상세 ───────── */
+.veil{
+  position:fixed; inset:0; z-index:40; background: rgba(26,16,6,.55);
+  opacity:0; transition: opacity .22s ease;
+}
+.veil.on{ opacity:1; }
+
+.detail{
+  position:fixed; z-index:50; left:0; right:0; bottom:0;
+  max-height: 91dvh; overflow-y:auto; -webkit-overflow-scrolling: touch;
+  padding: 6px 18px calc(22px + env(safe-area-inset-bottom));
+  background-color: var(--hanji-hi);
+  background-image:
+    repeating-linear-gradient(104deg, rgba(120,84,38,.04) 0 1px, rgba(0,0,0,0) 1px 7px);
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -16px 44px -12px rgba(0,0,0,.55);
+  transform: translateY(26px); opacity:0;
+  transition: transform .26s cubic-bezier(.3,.7,.3,1), opacity .2s ease;
+}
+.detail.on{ transform: none; opacity:1; }
+.d-grab{ width:42px; height:4px; border-radius:2px; background: var(--paper-line); margin: 4px auto 4px; }
+.d-x{
+  position:absolute; top:10px; right:10px; z-index:2;
+  width:44px; height:44px; display:grid; place-items:center;
+  border:0; border-radius:50%; background: rgba(70,50,25,.08); color: var(--ink);
+  cursor:pointer; -webkit-tap-highlight-color: transparent;
+}
+.d-x:active{ background: rgba(70,50,25,.18); }
+
+.d-head{
+  display:grid; grid-template-columns: 108px minmax(0,1fr); gap: 14px; align-items:start;
+  padding-right: 40px;
+}
+.d-cover img{
+  display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; border-radius:4px;
+  box-shadow: 0 12px 20px -12px var(--shadow), 0 0 0 1px var(--paper-line);
+}
+.d-no{ margin:0; font-family: var(--f-stamp); font-size:13px; color: var(--ink-3); letter-spacing:.02em; }
+.d-titles h2{
+  margin: 2px 0 0;
+  font-family: var(--f-disp); font-weight:800;
+  font-size: clamp(20px, 5.4vw, 27px); line-height:1.22;
+  word-break: keep-all;
+}
+.d-en{ margin: 4px 0 0; font-family: var(--f-disp); font-weight:500; font-size: clamp(13px,3.4vw,16px); color: var(--ink-2); }
+.d-sub{ margin: 1px 0 0; font-size: 12.5px; color: var(--ink-3); }
+.d-state{
+  margin: 9px 0 0; display:flex; flex-wrap:wrap; gap: 8px; align-items:center;
+  font-size: 12.5px; color: var(--ink-2); line-height:1.4;
+}
+.d-state .stamp{ font-size: 12.5px; }
+
+.d-desc{ margin: 14px 2px 0; font-size: clamp(14.5px, 3.7vw, 16.5px); line-height:1.66; word-break: keep-all; }
+
+.d-open{
+  -webkit-appearance:none; appearance:none;
+  width:100%; margin: 16px 0 0;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  min-height: 56px; padding: 12px 16px;
+  border:0; border-radius: 13px; cursor:pointer;
+  background: var(--btn-bg); color: var(--btn-tx);
+  font-family: var(--f-disp); font-weight:700;
+  font-size: clamp(16.5px, 4.4vw, 20px); line-height:1.2;
+  box-shadow: 0 9px 18px -9px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,235,200,.14);
+  -webkit-tap-highlight-color: transparent;
+}
+.d-open:active{ transform: translateY(1px); }
+.d-open svg{ flex:none; }
+
+.d-meta{ margin: 16px 0 0; border-top: 1px solid var(--paper-line); }
+.d-meta div{
+  display:grid; grid-template-columns: 4.8em minmax(0,1fr); gap: 10px;
+  padding: 9px 2px; border-bottom: 1px solid var(--paper-line);
+  font-size: clamp(13.5px, 3.5vw, 15px);
+}
+.d-meta dt{ color: var(--ink-3); }
+.d-meta dd{ margin:0; color: var(--ink); word-break: keep-all; }
+
+.linksets{ margin-top: 16px; }
+.linkset{ }
+.lk{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding: 8px 2px; border-bottom: 1px dashed var(--paper-line);
+}
+.lk > div{ min-width:0; }
+.lk-k{ display:block; font-size: 12px; color: var(--ink-3); letter-spacing:.02em; }
+.lk-v{ display:block; font-size: clamp(13.5px, 3.45vw, 15px); color: var(--ink); word-break: keep-all; }
+.lk a{
+  flex:none; display:inline-flex; align-items:center;
+  min-height:44px; padding: 0 13px; border-radius:10px;
+  border: 1.5px solid var(--ink-2); background: var(--hanji-hi);
+  color: var(--ink); text-decoration:none; font-weight:700; font-size: 13.5px; white-space:nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.lk a::after{ content:" ↗"; font-weight:500; }
+.lk a:active{ transform: translateY(1px); background: var(--hanji-lo); }
+
+.d-foot{
+  margin: 14px 0 0; padding: 9px 11px;
+  border-left: 3px solid var(--paper-line); border-radius: 0 8px 8px 0;
+  background: rgba(120,90,40,.07);
+  font-size: 12.5px; line-height:1.62; color: var(--ink-2); word-break: keep-all;
+}
+
+@media (min-width: 640px){
+  .detail{
+    left:50%; right:auto; bottom:auto; top:50%;
+    width: min(560px, calc(100vw - 56px)); max-height: 88dvh;
+    border-radius: 20px; padding: 8px 24px 24px;
+    transform: translate(-50%, -46%); 
+  }
+  .detail.on{ transform: translate(-50%, -50%); }
+  .d-grab{ display:none; }
+  .d-head{ grid-template-columns: 128px minmax(0,1fr); padding-right: 0; }
+}
+
+/* ───────── 내장 플립북 뷰어 ───────── */
+.viewer{
+  position:fixed; inset:0; z-index:70;
+  display:flex; flex-direction:column;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  color:#f4e7cd;
+  background:
+    radial-gradient(95% 70% at 50% 30%, #4b331b 0%, #2a1b0d 58%, #1b1108 100%);
+  opacity:0; transition: opacity .22s ease;
+}
+.viewer.on{ opacity:1; }
+.vp-top{ display:flex; align-items:center; gap:10px; padding: 10px 12px 4px; }
+.vp-back{
+  flex:none; min-height:44px; padding: 0 14px;
+  border-radius: 999px; border:1.5px solid rgba(244,231,205,.5);
+  background: rgba(255,240,210,.08); color:#f6ead2;
+  font: 600 15px var(--f-body); cursor:pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.vp-back:active{ background: rgba(255,240,210,.18); }
+.vp-head{ min-width:0; flex:1; }
+.vp-head b{
+  display:block;
+  font-family: var(--f-disp); font-weight:700;
+  font-size: clamp(15px, 4vw, 19px); line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.vp-head span{
+  display:block; margin-top:1px;
+  font-size: 12.5px; color: rgba(244,231,205,.72);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.vp-stage{
+  flex:1; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+  padding: 6px 12px;
+  perspective: 1800px;
+  touch-action: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none; -webkit-user-select: none;
+}
+.vp-sheet{
+  --ar: 1;
+  position:relative;
+  aspect-ratio: var(--ar);
+  width: min(100%, 760px, max(180px, calc((100vh - 198px) * var(--ar))));
+  width: min(100%, 760px, max(180px, calc((100dvh - 198px) * var(--ar))));
+  max-height: 100%;
+}
+.vp-leaf{
+  position:absolute; inset:0; overflow:hidden;
+  border-radius: 2px;
+  background: #f6eedc;
+  box-shadow: 0 24px 48px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(255,240,210,.1);
+  transform-origin: left center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+.vp-leaf img{ display:block; width:100%; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; }
+.vp-leaf img.full{ height:100%; object-fit: cover; }
+.vp-leaf img.strip{ height:auto; }
+.vp-leaf::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(90deg, rgba(40,24,8,.3) 0%, rgba(40,24,8,0) 9%, rgba(40,24,8,0) 94%, rgba(40,24,8,.08) 100%);
+}
+.vp-foot{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding: 6px 12px 12px;
+}
+.vp-btn{
+  -webkit-appearance:none; appearance:none;
+  flex: 1 1 0; max-width: 170px; min-height: 52px;
+  border-radius: 14px; border: 1.5px solid rgba(244,231,205,.45);
+  background: rgba(255,240,210,.08); color:#f6ead2;
+  font: 700 clamp(15px,4vw,18px)/1.2 var(--f-body);
+  cursor:pointer; -webkit-tap-highlight-color: transparent;
+}
+.vp-btn:disabled{ opacity:.3; }
+.vp-btn:not(:disabled):active{ transform: translateY(1px); background: rgba(255,240,210,.17); }
+.vp-count{ flex: 1.2 1 0; text-align:center; line-height:1.1; min-width:0; }
+.vp-count .num{ font-family: var(--f-disp); font-size: clamp(19px, 5.2vw, 25px); font-weight:800; }
+.vp-count i{ font-style:normal; opacity:.55; margin: 0 3px; }
+.vp-count em{
+  display:block; margin-top:3px; font-style:normal;
+  font-size: 12.5px; color: rgba(244,231,205,.72); letter-spacing:.03em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+@media (min-width: 700px){
+  .room{ padding-top: 34px; }
+  .row{ --row-gap: 18px; gap: 20px var(--row-gap); padding: 20px 8px 0; }
+  .plank{ margin: 14px -10px 20px; padding: 3px 14px; }
+  .plank h3{ font-size: 12px; }
+  .bundle-hd{ padding: 12px 16px 11px; }
+  .bundle-hd p{ font-size: 13px; }
+  .spines{ gap: 6px; padding: 20px 5px 0; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<main class="room">
+  <header class="mast">
+    <h1>나의 전용 웹서고 <span class="mast-seal" aria-hidden="true">윤정</span></h1>
+    <p class="mast-sub">호야와 까미의 작은 세상 · 이윤정 작가의 그림동화 20권</p>
+    <p class="tally">그림동화 <b>1–5권 출간</b><i>·</i> <b>6–7권 조판 완료</b><br><b>8권 원고 다듬는 중</b><i>·</i> <b>9–20권 예정</b><br><b>컬러링북 Vol. 1</b> 출간<i>·</i> 1~4권 연계</p>
+  </header>
+
+  <div class="case" aria-label="나의 웹서고 책장">
+
+    <!-- 묶음 1 · 그림동화 01–04 + 1~4권 연계 컬러링북 Vol. 1 -->
+    <section class="bundle" aria-labelledby="bundleA">
+      <header class="bundle-hd">
+        <h2 id="bundleA">그림동화 01–04 <span class="dot" aria-hidden="true">·</span> 컬러링북 Vol. 1</h2>
+        <p>1~4권 그림동화와 1~4권 연계 컬러링북을 한 묶음으로</p>
+      </header>
+
+      <!-- 시렁 1 · 그림동화 01–03 -->
+      <div class="tier">
+        <div class="row">
+        <button class="book" type="button" data-book="1" aria-haspopup="dialog" aria-label="01권 호야와 까미의 첫 만남, 출간, 자세히 보기">
+          <span class="cover">
+            <img src="c1.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">01</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
+          </span>
+          <span class="ko">호야와 까미의 첫 만남</span>
+          <span class="st">KDP 출간 · 유페이퍼 대기</span>
+        </button>
+
+        <button class="book" type="button" data-book="2" aria-haspopup="dialog" aria-label="02권 호야, 용기를 내다, 출간, 자세히 보기">
+          <span class="cover">
+            <img src="c2.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">02</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
+          </span>
+          <span class="ko">호야, 용기를 내다</span>
+          <span class="st">KDP · 유페이퍼 판매 중</span>
+        </button>
+
+        <button class="book" type="button" data-book="3" aria-haspopup="dialog" aria-label="03권 소나무 언덕 너머, 출간, 자세히 보기">
+          <span class="cover">
+            <img src="c3.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">03</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
+          </span>
+          <span class="ko">소나무 언덕 너머</span>
+          <span class="st">KDP 출간 · 유페이퍼 대기</span>
+        </button>
+        </div>
+        <div class="plank"><h3>그림동화 01–03</h3></div>
+      </div>
+
+      <!-- 시렁 2 · 그림동화 04 + 1~4권 연계 컬러링북 Vol. 1 -->
+      <div class="tier">
+        <div class="row">
+        <button class="book" type="button" data-book="4" aria-haspopup="dialog" aria-label="04권 호야의 커다란 눈물, 출간, 자세히 보기">
+          <span class="cover">
+            <img src="c4.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">04</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
+          </span>
+          <span class="ko">호야의 커다란 눈물</span>
+          <span class="st">KDP 출간 · 유페이퍼 대기</span>
+        </button>
+
+        <button class="book book-link" type="button" data-book="cb" aria-haspopup="dialog" aria-label="호야와 친구들 컬러링북 Vol. 1, 1~4권 연계 컬러링북, 출간, 자세히 보기">
+          <span class="cover">
+            <img src="ccb.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">Vol.1</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
+          </span>
+          <span class="ko">호야와 친구들 컬러링북 Vol. 1</span>
+          <span class="link-tag">1~4권 연계 컬러링북</span>
+          <span class="st">KDP 종이책 출간 · 유페이퍼 대기</span>
+        </button>
+        </div>
+        <div class="plank"><h3>그림동화 04 · 컬러링북 Vol. 1 (1~4권 연계)</h3></div>
+      </div>
+    </section>
+
+    <!-- 묶음 2 · 그림동화 05–08 -->
+    <section class="bundle" aria-labelledby="bundleB">
+      <header class="bundle-hd">
+        <h2 id="bundleB">그림동화 05–08</h2>
+        <p>5~8권 편 컬러링북 Vol. 2가 나오면 이 묶음에 함께</p>
+      </header>
+
+      <!-- 시렁 3 · 그림동화 05–06 -->
+      <div class="tier">
+        <div class="row">
+        <button class="book" type="button" data-book="5" aria-haspopup="dialog" aria-label="05권 무지개를 먹고 싶은 호랑이, 출간, 자세히 보기">
+          <span class="cover">
+            <img src="c5.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">05</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
+          </span>
+          <span class="ko">무지개를 먹고 싶은 호랑이</span>
+          <span class="st">KDP 출간 · 유페이퍼 대기</span>
+        </button>
+
+        <button class="book" type="button" data-book="6" aria-haspopup="dialog" aria-label="06권 달님에게 보내는 편지, 조판 완료, 자세히 보기">
+          <span class="cover">
+            <img src="c6.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">06</span>
+            <span class="stamp tone-plate" aria-hidden="true">조판 완료</span>
+          </span>
+          <span class="ko">달님에게 보내는 편지</span>
+          <span class="st">조판 완료 · 등록 대기</span>
+        </button>
+        </div>
+        <div class="plank"><h3>그림동화 05–06</h3></div>
+      </div>
+
+      <!-- 시렁 4 · 그림동화 07–08 -->
+      <div class="tier">
+        <div class="row">
+        <button class="book" type="button" data-book="7" aria-haspopup="dialog" aria-label="07권 호야의 작은 씨앗, 조판 완료, 자세히 보기">
+          <span class="cover">
+            <img src="c7.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">07</span>
+            <span class="stamp tone-plate" aria-hidden="true">조판 완료</span>
+          </span>
+          <span class="ko">호야의 작은 씨앗</span>
+          <span class="st">조판 완료 · 유페이퍼 승인대기</span>
+        </button>
+
+        <button class="book" type="button" data-book="8" aria-haspopup="dialog" aria-label="08권 까미는 날고 호야는 달려요, 삽화 완료, 자세히 보기">
+          <span class="cover">
+            <img src="c8.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">08</span>
+            <span class="stamp tone-illus" aria-hidden="true">삽화 완료</span>
+          </span>
+          <span class="ko">까미는 날고 호야는 달려요</span>
+          <span class="st">삽화 완료 · 원고 수정 중</span>
+        </button>
+        </div>
+        <div class="plank"><h3>그림동화 07–08</h3></div>
+      </div>
+    </section>
+
+    <!-- 시렁 5 · 9~20권 빈 책등 -->
+    <div class="tier">
+      <div class="spines" aria-hidden="true">
+        <div class="spine"><b>09</b><span>나눔</span></div>
+        <div class="spine"><b>10</b><span>감정</span></div>
+        <div class="spine"><b>11</b><span>숫자</span></div>
+        <div class="spine"><b>12</b><span>문제해결</span></div>
+        <div class="spine"><b>13</b><span>계절</span></div>
+        <div class="spine"><b>14</b><span>사과</span></div>
+        <div class="spine"><b>15</b><span>음악</span></div>
+        <div class="spine"><b>16</b><span>잠</span></div>
+        <div class="spine"><b>17</b><span>자존감</span></div>
+        <div class="spine"><b>18</b><span>환경</span></div>
+        <div class="spine"><b>19</b><span>세계</span></div>
+        <div class="spine"><b>20</b><span>행복</span></div>
+      </div>
+      <div class="plank"><h3>9–20권 · 앞으로 채워질 열두 권의 자리</h3></div>
+    </div>
+  </div>
+
+  <details class="road">
+    <summary>앞으로의 12권 — 9~20권 제목과 주제 <span class="plus" aria-hidden="true">＋</span></summary>
+    <ol>
+      <li><span class="n">09</span><b>A Rice Cake for You and Me</b><span class="t">나눔</span></li>
+      <li><span class="n">10</span><b>Hoya's Big, Big Anger</b><span class="t">감정 조절</span></li>
+      <li><span class="n">11</span><b>Hoya Counts the Stars</b><span class="t">숫자와 탐구</span></li>
+      <li><span class="n">12</span><b>The Wind Took My Hat!</b><span class="t">문제 해결</span></li>
+      <li><span class="n">13</span><b>Hoya and Kkami's Snowman</b><span class="t">계절과 창의력</span></li>
+      <li><span class="n">14</span><b>I'm Sorry, Kkami</b><span class="t">사과와 용서</span></li>
+      <li><span class="n">15</span><b>The Little Forest Concert</b><span class="t">조화와 예술</span></li>
+      <li><span class="n">16</span><b>Hoya Can't Sleep</b><span class="t">안정감</span></li>
+      <li><span class="n">17</span><b>Hoya's Wonderful Stripes</b><span class="t">자존감</span></li>
+      <li><span class="n">18</span><b>Let's Help Our Planet</b><span class="t">환경 보호</span></li>
+      <li><span class="n">19</span><b>Hello, Friends Around the World!</b><span class="t">세계문화와 다양성</span></li>
+      <li><span class="n">20</span><b>A Little Delivery of Happiness</b><span class="t">사랑과 행복</span></li>
+    </ol>
+    <p class="src">제목과 주제는 20권 시리즈 기획서(2026-11-28) 기준이에요.</p>
+  </details>
+
+  <footer class="foot">
+    <p class="tag">Little Adventures, Big Hearts</p>
+    <p>표지를 누르면 책의 이야기와 넘겨 보기가 열려요.<br>상태는 2026년 12월 18일 기준이에요.</p>
+  </footer>
+</main>
+
+<!-- 상세 시트 -->
+<div class="veil" id="veil" hidden></div>
+<article class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dKo" hidden>
+  <div class="d-grab" aria-hidden="true"></div>
+  <button class="d-x" id="dClose" type="button" aria-label="닫기">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </button>
+
+  <header class="d-head">
+    <div class="d-cover"><img id="dCover" src="c1.jpg" alt="" width="620" height="620"></div>
+    <div class="d-titles">
+      <p class="d-no" id="dNo">01</p>
+      <h2 id="dKo">호야와 까미의 첫 만남</h2>
+      <p class="d-en" id="dEn">Hoya Meets Kkami</p>
+      <p class="d-sub" id="dSub">A Story About Friendship</p>
+      <p class="d-state"><span class="stamp tone-live" id="dStamp">출간</span><span id="dLine"></span></p>
+    </div>
+  </header>
+
+  <p class="d-desc" id="dDesc"></p>
+
+  <button class="d-open" id="dOpen" type="button">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5.5c2.6-1 5.2-1 8 .5 2.8-1.5 5.4-1.5 8-.5v13c-2.6-1-5.2-1-8 .5-2.8-1.5-5.4-1.5-8-.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6v13" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    <span id="dOpenTx">책 넘기며 보기</span>
+  </button>
+
+  <dl class="d-meta" id="dMeta"></dl>
+
+  <div class="linksets">
+    <div class="linkset" data-links="1" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">Live · ASIN B0GZK9JPSK · $2.99</span></div><a href="https://www.amazon.com/dp/B0GZK9JPSK">Amazon에서 보기</a></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 356159</span></div></div>
+      <div class="lk"><div><span class="lk-k">헤이즌 플립북</span><span class="lk-v">bb82aa57fe</span></div><a href="https://heyzine.com/flip-book/bb82aa57fe.html">플립북 열기</a></div>
+    </div>
+    <div class="linkset" data-links="2" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">Live · ASIN B0HTKCNWB1 · $2.99</span></div><a href="https://www.amazon.com/dp/B0HTKCNWB1">Amazon에서 보기</a></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">판매 중 · 도서번호 1233785 · bookKey 356769</span></div><a href="https://yj6196.upaper.kr/content/1233785">유페이퍼에서 보기</a></div>
+      <div class="lk"><div><span class="lk-k">헤이즌 플립북</span><span class="lk-v">683c64aac7</span></div><a href="https://heyzine.com/flip-book/683c64aac7.html">플립북 열기</a></div>
+    </div>
+    <div class="linkset" data-links="3" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">Live · ASIN B0HVQNCZFY · $2.99</span></div><a href="https://www.amazon.com/dp/B0HVQNCZFY">Amazon에서 보기</a></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 357514 · 도서번호 1234469</span></div></div>
+      <div class="lk"><div><span class="lk-k">헤이즌 플립북</span><span class="lk-v">d86c1a0edf</span></div><a href="https://heyzine.com/flip-book/d86c1a0edf.html">플립북 열기</a></div>
+    </div>
+    <div class="linkset" data-links="4" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">Live · ASIN B0HW1LSXJG · $2.99</span></div><a href="https://www.amazon.com/dp/B0HW1LSXJG">Amazon에서 보기</a></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 357981 · 도서번호 1235060</span></div></div>
+    </div>
+    <div class="linkset" data-links="5" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">Live · ASIN B0HW2RCX6Q · $2.99</span></div><a href="https://www.amazon.com/dp/B0HW2RCX6Q">Amazon에서 보기</a></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 358239 · 도서번호 1235316</span></div></div>
+    </div>
+    <div class="linkset" data-links="6" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">등록 전 — 23면 조판본 준비 완료</span></div></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">등록 전 — 23면 조판본 준비 완료</span></div></div>
+    </div>
+    <div class="linkset" data-links="7" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">주간 한도 해제 후 등록 예정 (12월 20일 일요일 오전 9시)</span></div></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 359234 · 도서번호 1236395 · 정가 4,900원</span></div></div>
+    </div>
+    <div class="linkset" data-links="8" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP · 유페이퍼</span><span class="lk-v">아직 등록 전 — 삽화 18컷 완성, 원고 수정 중</span></div></div>
+    </div>
+    <div class="linkset" data-links="cb" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP 종이책</span><span class="lk-v">Live · ISBN 9798153092218 · $9.99</span></div></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼 (A4 워크북)</span><span class="lk-v">승인대기 · 도서번호 1235699 · bookKey 358592 · 정가 4,900원</span></div></div>
+    </div>
+  </div>
+
+  <p class="d-foot" id="dFoot"></p>
+</article>
+
+<!-- 내장 플립북 뷰어 -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vpTitle" hidden>
+  <header class="vp-top">
+    <button class="vp-back" id="vpClose" type="button">← 서고</button>
+    <div class="vp-head">
+      <b id="vpTitle">책 제목</b>
+      <span id="vpNote"></span>
+    </div>
+  </header>
+  <div class="vp-stage" id="vpStage">
+    <div class="vp-sheet" id="vpSheet"></div>
+  </div>
+  <footer class="vp-foot">
+    <button class="vp-btn" id="vpPrev" type="button">‹ 이전 쪽</button>
+    <div class="vp-count">
+      <span class="num" id="vpNum">1</span><i>/</i><span class="num" id="vpTotal">20</span>
+      <em id="vpLabel">앞표지</em>
+    </div>
+    <button class="vp-btn" id="vpNext" type="button">다음 쪽 ›</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var PAGES = {
+    1: {kind:'strip', chunks:[['s1-1.jpg',8],['s1-2.jpg',8],['s1-3.jpg',4]], total:20, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","뒤표지"]},
+    2: {kind:'strip', chunks:[['s2-1.jpg',8],['s2-2.jpg',8],['s2-3.jpg',6]], total:22, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","뒤표지"]},
+    3: {kind:'strip', chunks:[['s3-1.jpg',8],['s3-2.jpg',8],['s3-3.jpg',6]], total:22, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","뒤표지"]},
+    4: {kind:'strip', chunks:[['s4-1.jpg',8],['s4-2.jpg',8],['s4-3.jpg',7]], total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
+    5: {kind:'strip', chunks:[['s5-1.jpg',8],['s5-2.jpg',8],['s5-3.jpg',7]], total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
+    6: {kind:'one', pre:'b6-', total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
+    7: {kind:'one', pre:'b7-', total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
+    8: {kind:'strip', chunks:[['sb8-1.jpg',6]], total:6, ar:800/533, labels:["p4–5","p10–11","p14–15","p18–19","p20–21","p22–23"]},
+    cb: {kind:'strip', chunks:[['scb-1.jpg',8]], total:8, ar:780/1103, labels:["앞표지","사용 안내","차례","01 호야","02 까미","03 투리","04 아롱","05 학이"]}
+  };
+
+  var BOOKS = {
+    1: {
+      no:'01', ko:'호야와 까미의 첫 만남', en:'Hoya Meets Kkami', sub:'A Story About Friendship',
+      cover:'c1.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
+      desc:'호작도의 호랑이 호야가 까치 까미를 처음 만나 친구가 되는 이야기예요. 다름을 알아 가고 받아들이는 시리즈의 첫 권이에요.',
+      meta:[['주제','우정 · A Story About Friendship'],['새 친구','없음 — 호야와 까미의 첫 만남'],['분량','20면 · 8.5 × 8.5 in'],['개정','2026-12-08 개정판 (호작도 건희4071)'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
+      viewBtn:'책 넘기며 보기 · 20쪽', viewTitle:'01 · 호야와 까미의 첫 만남', viewNote:'완성본 20쪽 · 2026-12-08 개정판',
+      foot:'KDP는 2026-12-08 개정판이 Live예요. 유페이퍼(bookKey 356159)는 판권 면을 넣은 21면 교체본을 기다리는 승인대기 상태예요.'
+    },
+    2: {
+      no:'02', ko:'호야, 용기를 내다', en:'Hoya Finds His Courage', sub:'A Story About Courage',
+      cover:'c2.jpg', stamp:'출간', tone:'live', line:'KDP·유페이퍼 모두 판매 중',
+      desc:'불어난 소나기 물살 속에서 호야가 꼬마 거북이 투리를 구하며 용기를 내는 이야기예요.',
+      meta:[['주제','용기 · A Story About Courage'],['새 친구','투리(Turi) — 아기 거북이'],['분량','22면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-08 · 유페이퍼 2026-12-12'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
+      viewBtn:'책 넘기며 보기 · 22쪽', viewTitle:'02 · 호야, 용기를 내다', viewNote:'완성본 22쪽',
+      foot:'그림동화 가운데 유페이퍼 판매가 시작된 유일한 권이에요(도서번호 1233785).'
+    },
+    3: {
+      no:'03', ko:'소나무 언덕 너머', en:'Beyond the Pine Hill', sub:'A Story About Adventure',
+      cover:'c3.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
+      desc:'소나무 언덕 너머를 향해 호야·까미와 아롱·학이 넷이 구름을 뚫고 길을 찾아가는 모험 이야기예요.',
+      meta:[['주제','모험 · A Story About Adventure'],['새 친구','아롱(Arong) 아기 꽃사슴 · 학이(Hagi) 흰 학'],['분량','22면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-12'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
+      viewBtn:'책 넘기며 보기 · 22쪽', viewTitle:'03 · 소나무 언덕 너머', viewNote:'완성본 22쪽',
+      foot:'헤이즌 플립북은 2026-12-12에 교체한 최신본이에요.'
+    },
+    4: {
+      no:'04', ko:'호야의 커다란 눈물', en:"Hoya's Big Tears", sub:'A Story About Big Feelings',
+      cover:'c4.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
+      desc:'장마철, 언제나 마음과 반대로 말하는 청개구리 청이와 부딪히며 호야가 커다란 눈물을 쏟아 내는 감정 이야기예요.',
+      meta:[['주제','감정 표현 · A Story About Big Feelings'],['새 친구','청이(Cheongi) — 청개구리'],['분량','23면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-14'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
+      viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'04 · 호야의 커다란 눈물', viewNote:'완성본 23쪽',
+      foot:''
+    },
+    5: {
+      no:'05', ko:'무지개를 먹고 싶은 호랑이', en:'Hoya Wants to Eat a Rainbow', sub:'A Story About Colors',
+      cover:'c5.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
+      desc:'무지개를 먹고 싶은 호야가 아기 토끼 토비와 함께 일곱 빛깔을 찾아 나서는 색깔과 나눔 이야기예요.',
+      meta:[['주제','색깔과 나눔 · A Story About Colors'],['새 친구','토비(Tobi) — 아기 토끼'],['분량','23면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-14']],
+      viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'05 · 무지개를 먹고 싶은 호랑이', viewNote:'완성본 23쪽',
+      foot:'유페이퍼 도서명은 40자 제한 때문에 「무지개를 먹고 싶은 호랑이」로 올라가 있어요.'
+    },
+    6: {
+      no:'06', ko:'달님에게 보내는 편지', en:'A Letter to the Moon', sub:'A Story About Imagination',
+      cover:'c6.jpg', stamp:'조판 완료', tone:'plate', line:'23면 조판 완료 · 등록 대기',
+      desc:'보름달이 뜬 초가을 밤, 호야가 아기 부엉이 부리와 달님에게 편지를 띄우는 상상력 이야기예요.',
+      meta:[['주제','상상력 · A Story About Imagination'],['새 친구','부리 — 아기 부엉이'],['분량','23면 · 8.5 × 8.5 in'],['조판','2026-12-16 정식 조판 완료']],
+      viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'06 · 달님에게 보내는 편지', viewNote:'완성본 23쪽 · 2026-12-16 조판',
+      foot:'12월 16일 23면 정식 조판을 마쳤어요(KDP EPUB·유페이퍼 PDF). 아직 KDP·유페이퍼에 등록하기 전이에요.'
+    },
+    7: {
+      no:'07', ko:'호야의 작은 씨앗', en:"Hoya's Tiny Seed", sub:'A Story About Patience',
+      cover:'c7.jpg', stamp:'조판 완료', tone:'plate', line:'23면 조판 완료 · 유페이퍼 승인대기',
+      desc:'아기 다람쥐 다람이와 함께, 작은 씨앗이 싹이 나기까지 기다리는 인내 이야기예요.',
+      meta:[['주제','인내 · A Story About Patience'],['새 친구','다람이(Daram) — 아기 다람쥐'],['분량','23면 · 8.5 × 8.5 in'],['조판','2026-12-18 정식 조판 확정']],
+      viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'07 · 호야의 작은 씨앗', viewNote:'완성본 23쪽 · 2026-12-18 조판',
+      foot:'12월 18일 조판본을 확정하고 유페이퍼에 올렸어요(승인대기 · 도서번호 1236395). KDP는 주간 한도가 풀리는 12월 20일(일) 오전 9시에 등록할 예정이에요.'
+    },
+    8: {
+      no:'08', ko:'까미는 날고 호야는 달려요', en:'Kkami Flies, Hoya Runs', sub:'A Story About Respect',
+      cover:'c8.jpg', stamp:'삽화 완료', tone:'illus', line:'삽화 18컷 완료 · 원고 수정 중',
+      desc:'까치는 날고 호야는 달려요. 3권의 아롱이와 함께 언덕 경주를 하며 각자 잘하는 것이 다르다는 걸 배우는 존중 이야기예요.',
+      meta:[['주제','존중 · A Story About Respect'],['새 친구','아롱이 — 3권의 꽃사슴 재등장'],['분량','삽화 18컷 · 원고 399단어(v1.0)'],['단계','조판 전 · 경주 결말 원고 수정 중']],
+      viewBtn:'삽화 미리보기 · 6컷', viewTitle:'08 · 까미는 날고 호야는 달려요 (삽화)', viewNote:'삽화 미리보기 · 조판 전 · 원고 수정 중',
+      foot:'삽화 18컷은 2026-12-17에 완성됐어요. 지금은 경주 결말을 다듬는 원고 수정 중이라 아직 조판 전이에요.'
+    },
+    cb: {
+      no:'컬러링북 Vol. 1 · 1~4권 연계', ko:'호야와 친구들 컬러링북 Vol. 1', en:'Hoya & Friends', sub:'Together with Mom, Coloring Korean Folk Tales',
+      cover:'ccb.jpg', stamp:'출간', tone:'live', line:'1~4권 연계 컬러링북 · KDP 종이책 출간 · 유페이퍼 승인대기',
+      desc:'그림동화 1~4권과 짝을 이루는 1~4권 연계 컬러링북이에요. 1~4권의 친구들과 명장면을 담은 16개 도안에, 이름 따라 쓰기와 엄마와 나누는 한 줄 대화, 민화 부록 3점이 함께 들어 있어요.',
+      meta:[['연계','그림동화 01–04 · 1~4권 연계 컬러링북'],['구성','도안 16개 · 민화 부록 3점'],['담은 친구','호야 · 까미 · 투리 · 아롱 · 학이 · 청이'],['분량','KDP 흑백 40면 / 국내 A4 24면'],['출간','KDP 종이책 2026-12-16']],
+      viewBtn:'도안 미리보기 · 8쪽', viewTitle:'컬러링북 Vol. 1 · 호야와 친구들', viewNote:'1~4권 연계 컬러링북 · A4 워크북 24쪽 중 8쪽 미리보기',
+      foot:'KDP 종이책($9.99 · ISBN 9798153092218)은 12월 16일 Live, 국내 A4 워크북(정가 4,900원 · 도서번호 1235699)은 유페이퍼 승인대기예요. 컬러링북 시리즈는 4권씩 묶어 모두 5권이고, Vol. 1은 그림동화 1~4권 편이에요.'
+    }
+  };
+
+  var $ = function(sel, root){ return (root || document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  var detail = $('#detail'), veil = $('#veil'), viewer = $('#viewer'), sheet = $('#vpSheet'), stage = $('#vpStage');
+  var lastFocus = null;
+
+  /* ── 잠금 ── */
+  function updateLock(){
+    var open = !detail.hidden || !viewer.hidden;
+    document.documentElement.classList.toggle('locked', open);
+  }
+
+  /* ── 상세 시트 ── */
+  function openDetail(id){
+    var b = BOOKS[id];
+    if (!b) return;
+    $('#dCover').src = b.cover;
+    $('#dCover').alt = b.ko + ' 표지';
+    $('#dNo').textContent = b.no;
+    $('#dKo').textContent = b.ko;
+    $('#dEn').textContent = b.en;
+    $('#dSub').textContent = b.sub;
+    var st = $('#dStamp');
+    st.textContent = b.stamp;
+    st.className = 'stamp tone-' + b.tone;
+    $('#dLine').textContent = b.line;
+    $('#dDesc').textContent = b.desc;
+
+    var dl = $('#dMeta');
+    dl.innerHTML = '';
+    b.meta.forEach(function(pair){
+      var row = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = pair[0];
+      var dd = document.createElement('dd'); dd.textContent = pair[1];
+      row.appendChild(dt); row.appendChild(dd);
+      dl.appendChild(row);
+    });
+
+    var openBtn = $('#dOpen');
+    if (PAGES[id]) {
+      openBtn.hidden = false;
+      $('#dOpenTx').textContent = b.viewBtn;
+    } else {
+      openBtn.hidden = true;
+    }
+
+    $$('.linkset').forEach(function(el){
+      el.hidden = (el.getAttribute('data-links') !== id);
+    });
+
+    var footEl = $('#dFoot');
+    if (b.foot) { footEl.textContent = b.foot; footEl.hidden = false; }
+    else { footEl.hidden = true; }
+
+    detail.setAttribute('data-book', id);
+    detail.scrollTop = 0;
+    lastFocus = document.activeElement;
+    veil.hidden = false; detail.hidden = false;
+    requestAnimationFrame(function(){
+      veil.classList.add('on');
+      detail.classList.add('on');
+    });
+    updateLock();
+    $('#dClose').focus({preventScroll:true});
+  }
+
+  function closeDetail(){
+    detail.classList.remove('on');
+    veil.classList.remove('on');
+    setTimeout(function(){
+      detail.hidden = true; veil.hidden = true; updateLock();
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll:true}); } catch(e){} }
+    }, 230);
+  }
+
+  /* ── 내장 플립북 뷰어 ── */
+  var v = { id:null, idx:0, total:0, busy:false };
+  var swipedAt = 0;
+
+  function pageInfo(id, idx){
+    var pg = PAGES[id];
+    if (pg.kind === 'one') {
+      var num = String(idx + 1);
+      while (num.length < 2) num = '0' + num;
+      return { src: pg.pre + num + '.jpg', row:0, rows:1, full:true };
+    }
+    var acc = 0;
+    for (var c = 0; c < pg.chunks.length; c++) {
+      var file = pg.chunks[c][0], n = pg.chunks[c][1];
+      if (idx < acc + n) return { src:file, row: idx - acc, rows:n, full:false };
+      acc += n;
+    }
+    return null;
+  }
+
+  function makeLeaf(id, idx){
+    var info = pageInfo(id, idx);
+    var leaf = document.createElement('div');
+    leaf.className = 'vp-leaf';
+    var img = document.createElement('img');
+    img.alt = BOOKS[id].ko + ' — ' + (PAGES[id].labels[idx] || '');
+    img.src = info.src;
+    img.draggable = false;
+    if (info.full) {
+      img.className = 'full';
+    } else {
+      img.className = 'strip';
+      if (info.row > 0) img.style.transform = 'translateY(' + (-(info.row / info.rows) * 100) + '%)';
+    }
+    leaf.appendChild(img);
+    return leaf;
+  }
+
+  function preloadAround(id, idx){
+    [idx + 1, idx - 1].forEach(function(j){
+      if (j < 0 || j >= v.total) return;
+      var info = pageInfo(id, j);
+      if (!info) return;
+      var im = new Image();
+      im.src = info.src;
+    });
+  }
+
+  function hud(){
+    var lab = PAGES[v.id].labels[v.idx] || '';
+    $('#vpNum').textContent = String(v.idx + 1);
+    $('#vpTotal').textContent = String(v.total);
+    $('#vpLabel').textContent = lab;
+    $('#vpPrev').disabled = (v.idx === 0);
+    $('#vpNext').disabled = (v.idx === v.total - 1);
+  }
+
+  function savePos(){
+    try { localStorage.setItem('hk:page:' + v.id, String(v.idx)); } catch(e){}
+  }
+
+  function showFirst(id, idx){
+    sheet.innerHTML = '';
+    var leaf = makeLeaf(id, idx);
+    leaf.classList.add('current');
+    sheet.appendChild(leaf);
+    preloadAround(id, idx);
+  }
+
+  function turn(dir){
+    if (!v.id || v.busy) return;
+    var next = v.idx + dir;
+    if (next < 0 || next >= v.total) return;
+    var cur = $('.vp-leaf.current', sheet);
+    if (!cur) { v.idx = next; showFirst(v.id, next); hud(); savePos(); return; }
+
+    v.busy = true;
+    var dur = 520;
+    var inc = makeLeaf(v.id, next);
+
+    if (dir > 0) {
+      /* 앞으로: 지금 쪽이 왼쪽(책등)을 축으로 넘어가고, 다음 쪽이 아래에서 드러난다 */
+      sheet.insertBefore(inc, cur);
+      cur.style.zIndex = '3'; inc.style.zIndex = '2';
+      inc.style.transform = 'scale(.985)';
+      inc.style.transition = 'transform .52s ease';
+      void inc.offsetWidth;
+      cur.style.transition = 'transform .52s cubic-bezier(.42,.05,.3,1), filter .52s ease';
+      cur.style.transform = 'rotateY(-106deg)';
+      cur.style.filter = 'brightness(.84)';
+      inc.style.transform = 'scale(1)';
+    } else {
+      /* 뒤로: 이전 쪽이 왼쪽에서 되돌아온다 */
+      sheet.appendChild(inc);
+      inc.style.zIndex = '3'; cur.style.zIndex = '2';
+      inc.style.transition = 'none';
+      inc.style.transform = 'rotateY(-106deg)';
+      inc.style.filter = 'brightness(.84)';
+      void inc.offsetWidth;
+      inc.style.transition = 'transform .52s cubic-bezier(.35,.05,.25,1), filter .52s ease';
+      inc.style.transform = 'rotateY(0deg)';
+      inc.style.filter = 'brightness(1)';
+    }
+
+    setTimeout(function(){
+      sheet.innerHTML = '';
+      inc.className = 'vp-leaf current';
+      inc.style.cssText = '';
+      sheet.appendChild(inc);
+      v.idx = next;
+      v.busy = false;
+      hud();
+      savePos();
+      preloadAround(v.id, next);
+    }, dur);
+  }
+
+  function openViewer(id){
+    if (!PAGES[id]) return;
+    var b = BOOKS[id], pg = PAGES[id];
+    v.id = id; v.total = pg.total; v.busy = false;
+    var start = 0;
+    try { start = parseInt(localStorage.getItem('hk:page:' + id) || '0', 10); } catch(e){}
+    if (!(start >= 0 && start < v.total)) start = 0;
+    v.idx = start;
+
+    sheet.style.setProperty('--ar', String(pg.ar));
+    $('#vpTitle').textContent = b.viewTitle;
+    $('#vpNote').textContent = b.viewNote + (start > 0 ? ' · 지난번 보던 곳에서 이어서' : '');
+    showFirst(id, start);
+    hud();
+    viewer.hidden = false;
+    requestAnimationFrame(function(){ viewer.classList.add('on'); });
+    updateLock();
+    $('#vpClose').focus({preventScroll:true});
+  }
+
+  function closeViewer(){
+    viewer.classList.remove('on');
+    setTimeout(function(){
+      viewer.hidden = true;
+      updateLock();
+      if (!detail.hidden) {
+        try { $('#dOpen').focus({preventScroll:true}); } catch(e){}
+      } else {
+        var opener = $('.book[data-book="' + v.id + '"]');
+        if (opener) { try { opener.focus({preventScroll:true}); } catch(e){} }
+      }
+    }, 210);
+  }
+
+  /* ── 이벤트 ── */
+  $$('.book').forEach(function(btn){
+    btn.addEventListener('click', function(){ openDetail(btn.getAttribute('data-book')); });
+  });
+  veil.addEventListener('click', closeDetail);
+  $('#dClose').addEventListener('click', closeDetail);
+  $('#dOpen').addEventListener('click', function(){
+    var id = detail.getAttribute('data-book');
+    if (PAGES[id]) openViewer(id);
+  });
+  $('#vpClose').addEventListener('click', closeViewer);
+  $('#vpPrev').addEventListener('click', function(){ turn(-1); });
+  $('#vpNext').addEventListener('click', function(){ turn(1); });
+
+  /* 누르는 곳으로 쪽 넘기기 */
+  stage.addEventListener('click', function(e){
+    if (Date.now() - swipedAt < 450) return;
+    if (v.busy) return;
+    var r = stage.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width;
+    if (x < 0.32) turn(-1);
+    else if (x > 0.68) turn(1);
+  });
+
+  /* 옆으로 밀어 넘기기 */
+  var tx = 0, ty = 0, tt = 0;
+  stage.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now();
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Date.now() - tt < 650 && Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      swipedAt = Date.now();
+      turn(dx < 0 ? 1 : -1);
+    }
+  }, {passive:true});
+
+  document.addEventListener('keydown', function(e){
+    if (!viewer.hidden) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeViewer(); }
+    } else if (!detail.hidden && e.key === 'Escape') {
+      e.preventDefault(); closeDetail();
+    }
+  });
+})();
+</script>
+</body>
+</html>
