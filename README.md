@@ -16,4 +16,5 @@
 
 ## 라이브
 
-GitHub Pages: https://yj6196-cmd.github.io/hoya-kkami-bookshelf/
+- Vercel: https://hoya-kkami-bookshelf.vercel.app
+- GitHub Pages: https://yj6196-cmd.github.io/hoya-kkami-bookshelf/
