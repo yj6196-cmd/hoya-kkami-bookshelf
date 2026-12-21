@@ -285,9 +285,9 @@ body{
   .plank h3{ color: rgba(250,236,208,.82); }
 }
 
-/* 빈 책등 9~20 */
+/* 빈 책등 10~20 */
 .spines{
-  display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap:4px;
+  display:grid; grid-template-columns: repeat(11, minmax(0,1fr)); gap:4px;
   align-items:end; padding: 18px 3px 0;
 }
 .spine{
@@ -582,7 +582,7 @@ body{
   <header class="mast">
     <h1>나의 전용 웹서고 <span class="mast-seal" aria-hidden="true">윤정</span></h1>
     <p class="mast-sub">호야와 까미의 작은 세상 · 이윤정 작가의 그림동화 20권</p>
-    <p class="tally">그림동화 <b>1–5권 출간</b><i>·</i> <b>6–7권 조판 완료</b><br><b>8권 원고 다듬는 중</b><i>·</i> <b>9–20권 예정</b><br><b>컬러링북 Vol. 1</b> 출간<i>·</i> 1~4권 연계</p>
+    <p class="tally">그림동화 <b>1–5권 출간</b><i>·</i> <b>6–7·9권 조판 완료</b><br><b>8권 원고 다듬는 중</b><i>·</i> <b>10–20권 예정</b><br><b>컬러링북 Vol. 1</b> 출간<i>·</i> 1~4권 연계</p>
   </header>
 
   <div class="case" aria-label="나의 웹서고 책장">
@@ -718,10 +718,33 @@ body{
       </div>
     </section>
 
-    <!-- 시렁 5 · 9~20권 빈 책등 -->
+    <!-- 묶음 3 · 그림동화 09–12 -->
+    <section class="bundle" aria-labelledby="bundleC">
+      <header class="bundle-hd">
+        <h2 id="bundleC">그림동화 09–12</h2>
+        <p>9권 정식 조판 완료 · 10~12권이 이 묶음에 차례로</p>
+      </header>
+
+      <!-- 시렁 5 · 그림동화 09 -->
+      <div class="tier">
+        <div class="row">
+        <button class="book" type="button" data-book="9" aria-haspopup="dialog" aria-label="09권 내 떡 하나, 네 떡 하나, 조판 완료, 자세히 보기">
+          <span class="cover">
+            <img src="c9.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">09</span>
+            <span class="stamp tone-plate" aria-hidden="true">조판 완료</span>
+          </span>
+          <span class="ko">내 떡 하나, 네 떡 하나</span>
+          <span class="st">23면 정식 조판 · 등록 전</span>
+        </button>
+        </div>
+        <div class="plank"><h3>그림동화 09</h3></div>
+      </div>
+    </section>
+
+    <!-- 시렁 6 · 10~20권 빈 책등 -->
     <div class="tier">
       <div class="spines" aria-hidden="true">
-        <div class="spine"><b>09</b><span>나눔</span></div>
         <div class="spine"><b>10</b><span>감정</span></div>
         <div class="spine"><b>11</b><span>숫자</span></div>
         <div class="spine"><b>12</b><span>문제해결</span></div>
@@ -734,14 +757,13 @@ body{
         <div class="spine"><b>19</b><span>세계</span></div>
         <div class="spine"><b>20</b><span>행복</span></div>
       </div>
-      <div class="plank"><h3>9–20권 · 앞으로 채워질 열두 권의 자리</h3></div>
+      <div class="plank"><h3>10–20권 · 앞으로 채워질 열한 권의 자리</h3></div>
     </div>
   </div>
 
   <details class="road">
-    <summary>앞으로의 12권 — 9~20권 제목과 주제 <span class="plus" aria-hidden="true">＋</span></summary>
+    <summary>앞으로의 11권 — 10~20권 제목과 주제 <span class="plus" aria-hidden="true">＋</span></summary>
     <ol>
-      <li><span class="n">09</span><b>A Rice Cake for You and Me</b><span class="t">나눔</span></li>
       <li><span class="n">10</span><b>Hoya's Big, Big Anger</b><span class="t">감정 조절</span></li>
       <li><span class="n">11</span><b>Hoya Counts the Stars</b><span class="t">숫자와 탐구</span></li>
       <li><span class="n">12</span><b>The Wind Took My Hat!</b><span class="t">문제 해결</span></li>
@@ -759,7 +781,7 @@ body{
 
   <footer class="foot">
     <p class="tag">Little Adventures, Big Hearts</p>
-    <p>표지를 누르면 책의 이야기와 넘겨 보기가 열려요.<br>상태는 2026년 12월 18일 기준이에요.</p>
+    <p>표지를 누르면 책의 이야기와 넘겨 보기가 열려요.<br>상태는 2026년 12월 21일 기준이에요.</p>
   </footer>
 </main>
 
@@ -826,6 +848,10 @@ body{
     <div class="linkset" data-links="8" hidden>
       <div class="lk"><div><span class="lk-k">Amazon KDP · 유페이퍼</span><span class="lk-v">아직 등록 전 — 삽화 18컷 완성, 원고 수정 중</span></div></div>
     </div>
+    <div class="linkset" data-links="9" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">등록 전 — 23면 정식 조판본 준비 완료</span></div></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">등록 전 — 23면 정식 조판본 준비 완료</span></div></div>
+    </div>
     <div class="linkset" data-links="cb" hidden>
       <div class="lk"><div><span class="lk-k">Amazon KDP 종이책</span><span class="lk-v">Live · ISBN 9798153092218 · $9.99</span></div></div>
       <div class="lk"><div><span class="lk-k">유페이퍼 (A4 워크북)</span><span class="lk-v">승인대기 · 도서번호 1235699 · bookKey 358592 · 정가 4,900원</span></div></div>
@@ -870,6 +896,7 @@ body{
     6: {kind:'one', pre:'b6-', total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
     7: {kind:'one', pre:'b7-', total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
     8: {kind:'strip', chunks:[['sb8-1.jpg',6]], total:6, ar:800/533, labels:["p4–5","p10–11","p14–15","p18–19","p20–21","p22–23"]},
+    9: {kind:'strip', chunks:[['s9-1.jpg',8],['s9-2.jpg',8],['s9-3.jpg',7]], total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
     cb: {kind:'strip', chunks:[['scb-1.jpg',8]], total:8, ar:780/1103, labels:["앞표지","사용 안내","차례","01 호야","02 까미","03 투리","04 아롱","05 학이"]}
   };
 
@@ -937,6 +964,14 @@ body{
       meta:[['주제','존중 · A Story About Respect'],['새 친구','아롱이 — 3권의 꽃사슴 재등장'],['분량','삽화 18컷 · 원고 399단어(v1.0)'],['단계','조판 전 · 경주 결말 원고 수정 중']],
       viewBtn:'삽화 미리보기 · 6컷', viewTitle:'08 · 까미는 날고 호야는 달려요 (삽화)', viewNote:'삽화 미리보기 · 조판 전 · 원고 수정 중',
       foot:'삽화 18컷은 2026-12-17에 완성됐어요. 지금은 경주 결말을 다듬는 원고 수정 중이라 아직 조판 전이에요.'
+    },
+    9: {
+      no:'09', ko:'내 떡 하나, 네 떡 하나', en:'A Rice Cake for You and Me', sub:'A Story About Sharing',
+      cover:'c9.jpg', stamp:'조판 완료', tone:'plate', line:'23면 정식 조판 완료 · KDP·유페이퍼 등록 전',
+      desc:'추석 무렵, 평평한 돌 위 흰 접시에 놓인 반달 송편 아홉 개. 까미의 “나눠 먹자!”에 토비·다람이·곰이와 나눠 먹으며, 호야는 마지막 한 조각을 까미에게 내어주고 까미가 반으로 쪼개 절반을 돌려주는 나눔 이야기예요.',
+      meta:[['주제','나눔 · A Story About Sharing'],['새 친구','곰이(Gomi) — 아기 곰 (토비·다람이 재등장)'],['분량','23면 · 8.5 × 8.5 in'],['조판','2026-12-21 정식 조판 완료 (원고 v1.3 · 송편 반쪽 수정 반영)']],
+      viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'09 · 내 떡 하나, 네 떡 하나', viewNote:'완성본 23쪽 · 2026-12-21 정식 조판',
+      foot:'2026-12-21 반으로 가른 송편 반쪽(cover·p24-25·p26-27·뒤표지)과 p26-27 문구 “작은 반쪽 두 조각이”를 반영한 23면 정식 조판본이에요. 아직 KDP·유페이퍼에 등록하기 전이에요.'
     },
     cb: {
       no:'컬러링북 Vol. 1 · 1~4권 연계', ko:'호야와 친구들 컬러링북 Vol. 1', en:'Hoya & Friends', sub:'Together with Mom, Coloring Korean Folk Tales',
