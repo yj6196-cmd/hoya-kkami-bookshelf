@@ -287,8 +287,14 @@ body{
 .shelf-buy span{ font-weight:700; font-size: clamp(10.5px, 2.7vw, 12px); }
 .shelf-buy b{ font-weight:600; font-size: clamp(10px, 2.6vw, 11.5px); color: var(--ink-2); }
 .shelf-buy:active{ transform: translateY(1px); background: var(--hanji-lo); }
+.shelf-buy.shelf-soon{
+  border-style: dashed; background: transparent; box-shadow:none; opacity:.8;
+  cursor: default;
+}
+.shelf-buy.shelf-soon b{ color: var(--ink-3); }
 @media (prefers-color-scheme: dark){
   .shelf-buy{ box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+  .shelf-buy.shelf-soon{ box-shadow:none; }
 }
 
 .plank{
@@ -481,6 +487,12 @@ body{
   box-shadow: 0 5px 12px -7px rgba(0,0,0,.55);
 }
 .lk-pb a:active{ background: var(--btn-bg); opacity:.85; }
+.lk-pb.lk-soon .lk-v{ color: var(--ink-2); }
+.lk-soon-tag{
+  flex:none; display:inline-flex; align-items:center; min-height:32px; padding: 0 11px;
+  border-radius: 999px; border: 1.5px dashed var(--wood-d);
+  font-size: 12px; font-weight: 700; color: var(--ink-2); white-space: nowrap;
+}
 
 .d-foot{
   margin: 14px 0 0; padding: 9px 11px;
@@ -621,7 +633,7 @@ body{
   <header class="mast">
     <h1>나의 전용 웹서고 <span class="mast-seal" aria-hidden="true">윤정</span></h1>
     <p class="mast-sub">호야와 까미의 작은 세상 · 이윤정 작가의 그림동화 20권</p>
-    <p class="tally">그림동화 <b>1–5권 출간</b><i>·</i> <b>1·2권 종이책 출간</b><br><b>6–7·9권 조판 완료</b><br><b>8권 원고 다듬는 중</b><i>·</i> <b>10–20권 예정</b><br><b>컬러링북 Vol. 1</b> 출간<i>·</i> 1~4권 연계</p>
+    <p class="tally">그림동화 <b>1–7권 출간</b><i>·</i> <b>1·2·3권 종이책 출간</b><br><b>9권 조판 완료</b><br><b>8권 원고 다듬는 중</b><i>·</i> <b>10–20권 예정</b><br><b>컬러링북 Vol. 1</b> 출간<i>·</i> 1~4권 연계</p>
   </header>
 
   <div class="case" aria-label="나의 웹서고 책장">
@@ -672,6 +684,7 @@ body{
           <span class="ko">소나무 언덕 너머</span>
           <span class="st">KDP 출간 · 유페이퍼 대기</span>
         </button>
+        <a class="shelf-buy" href="https://www.amazon.com/dp/B0HXD5CFLN" target="_blank" rel="noopener" aria-label="03권 소나무 언덕 너머 아마존 종이책 Paperback 9.99달러 구매"><span>아마존 종이책</span><b>$9.99 ↗</b></a>
         </div>
         </div>
         <div class="plank"><h3>그림동화 01–03</h3></div>
@@ -690,6 +703,7 @@ body{
           <span class="ko">호야의 커다란 눈물</span>
           <span class="st">KDP 출간 · 유페이퍼 대기</span>
         </button>
+        <span class="shelf-buy shelf-soon" aria-label="04권 호야의 커다란 눈물 아마존 종이책 Paperback 출간 예정"><span>아마존 종이책</span><b>출간 예정</b></span>
         </div>
 
         <div class="slot">
@@ -720,6 +734,7 @@ body{
       <!-- 시렁 3 · 그림동화 05–06 -->
       <div class="tier">
         <div class="row">
+        <div class="slot">
         <button class="book" type="button" data-book="5" aria-haspopup="dialog" aria-label="05권 무지개를 먹고 싶은 호랑이, 출간, 자세히 보기">
           <span class="cover">
             <img src="c5.jpg" width="620" height="620" alt="" decoding="async">
@@ -729,16 +744,20 @@ body{
           <span class="ko">무지개를 먹고 싶은 호랑이</span>
           <span class="st">KDP 출간 · 유페이퍼 대기</span>
         </button>
+        </div>
 
-        <button class="book" type="button" data-book="6" aria-haspopup="dialog" aria-label="06권 달님에게 보내는 편지, 조판 완료, 자세히 보기">
+        <div class="slot">
+        <button class="book" type="button" data-book="6" aria-haspopup="dialog" aria-label="06권 달님에게 보내는 편지, 출간, 자세히 보기">
           <span class="cover">
             <img src="c6.jpg" width="620" height="620" alt="" decoding="async">
             <span class="no" aria-hidden="true">06</span>
-            <span class="stamp tone-plate" aria-hidden="true">조판 완료</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
           </span>
           <span class="ko">달님에게 보내는 편지</span>
-          <span class="st">조판 완료 · 등록 대기</span>
+          <span class="st">KDP 출간 · 유페이퍼 대기</span>
         </button>
+        <a class="shelf-buy" href="https://www.amazon.com/dp/B0HWZ5GVVB" target="_blank" rel="noopener" aria-label="06권 달님에게 보내는 편지 아마존 전자책 Kindle 2.99달러 구매"><span>아마존 전자책</span><b>$2.99 ↗</b></a>
+        </div>
         </div>
         <div class="plank"><h3>그림동화 05–06</h3></div>
       </div>
@@ -746,16 +765,20 @@ body{
       <!-- 시렁 4 · 그림동화 07–08 -->
       <div class="tier">
         <div class="row">
-        <button class="book" type="button" data-book="7" aria-haspopup="dialog" aria-label="07권 호야의 작은 씨앗, 조판 완료, 자세히 보기">
+        <div class="slot">
+        <button class="book" type="button" data-book="7" aria-haspopup="dialog" aria-label="07권 호야의 작은 씨앗, 출간, 자세히 보기">
           <span class="cover">
             <img src="c7.jpg" width="620" height="620" alt="" decoding="async">
             <span class="no" aria-hidden="true">07</span>
-            <span class="stamp tone-plate" aria-hidden="true">조판 완료</span>
+            <span class="stamp tone-live" aria-hidden="true">출간</span>
           </span>
           <span class="ko">호야의 작은 씨앗</span>
-          <span class="st">조판 완료 · 유페이퍼 승인대기</span>
+          <span class="st">KDP 출간 · 유페이퍼 대기</span>
         </button>
+        <a class="shelf-buy" href="https://www.amazon.com/dp/B0HTXF4NPV" target="_blank" rel="noopener" aria-label="07권 호야의 작은 씨앗 아마존 전자책 Kindle 2.99달러 구매"><span>아마존 전자책</span><b>$2.99 ↗</b></a>
+        </div>
 
+        <div class="slot">
         <button class="book" type="button" data-book="8" aria-haspopup="dialog" aria-label="08권 까미는 날고 호야는 달려요, 삽화 완료, 자세히 보기">
           <span class="cover">
             <img src="c8.jpg" width="620" height="620" alt="" decoding="async">
@@ -765,6 +788,7 @@ body{
           <span class="ko">까미는 날고 호야는 달려요</span>
           <span class="st">삽화 완료 · 원고 수정 중</span>
         </button>
+        </div>
         </div>
         <div class="plank"><h3>그림동화 07–08</h3></div>
       </div>
@@ -833,7 +857,7 @@ body{
 
   <footer class="foot">
     <p class="tag">Little Adventures, Big Hearts</p>
-    <p>표지를 누르면 책의 이야기와 넘겨 보기가 열려요.<br>상태는 2026년 12월 23일 기준이에요.</p>
+    <p>표지를 누르면 책의 이야기와 넘겨 보기가 열려요.<br>상태는 2026년 12월 25일 기준이에요.</p>
   </footer>
 </main>
 
@@ -879,12 +903,14 @@ body{
       <div class="lk"><div><span class="lk-k">헤이즌 플립북</span><span class="lk-v">683c64aac7</span></div><a href="https://heyzine.com/flip-book/683c64aac7.html">플립북 열기</a></div>
     </div>
     <div class="linkset" data-links="3" hidden>
-      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">Live · ASIN B0HVQNCZFY · $2.99</span></div><a href="https://www.amazon.com/dp/B0HVQNCZFY">Amazon에서 보기</a></div>
+      <div class="lk lk-pb"><div><span class="lk-k">Amazon 종이책 · Paperback</span><span class="lk-v">출간 · ISBN 9798155920892 · $9.99</span></div><a href="https://www.amazon.com/dp/B0HXD5CFLN" target="_blank" rel="noopener">종이책 구매</a></div>
+      <div class="lk"><div><span class="lk-k">Amazon KDP 전자책</span><span class="lk-v">Live · ASIN B0HVQNCZFY · $2.99</span></div><a href="https://www.amazon.com/dp/B0HVQNCZFY">Amazon에서 보기</a></div>
       <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 357514 · 도서번호 1234469</span></div></div>
       <div class="lk"><div><span class="lk-k">헤이즌 플립북</span><span class="lk-v">d86c1a0edf</span></div><a href="https://heyzine.com/flip-book/d86c1a0edf.html">플립북 열기</a></div>
     </div>
     <div class="linkset" data-links="4" hidden>
-      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">Live · ASIN B0HW1LSXJG · $2.99</span></div><a href="https://www.amazon.com/dp/B0HW1LSXJG">Amazon에서 보기</a></div>
+      <div class="lk lk-pb lk-soon"><div><span class="lk-k">Amazon 종이책 · Paperback</span><span class="lk-v">출간 예정 · 2026-12-27 KDP 발행 제출 후 심사</span></div><span class="lk-soon-tag">Coming Soon</span></div>
+      <div class="lk"><div><span class="lk-k">Amazon KDP 전자책</span><span class="lk-v">Live · ASIN B0HW1LSXJG · $2.99</span></div><a href="https://www.amazon.com/dp/B0HW1LSXJG">Amazon에서 보기</a></div>
       <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 357981 · 도서번호 1235060</span></div></div>
     </div>
     <div class="linkset" data-links="5" hidden>
@@ -892,11 +918,11 @@ body{
       <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 358239 · 도서번호 1235316</span></div></div>
     </div>
     <div class="linkset" data-links="6" hidden>
-      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">등록 전 — 23면 조판본 준비 완료</span></div></div>
-      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">등록 전 — 23면 조판본 준비 완료</span></div></div>
+      <div class="lk"><div><span class="lk-k">Amazon KDP 전자책</span><span class="lk-v">Live · ASIN B0HWZ5GVVB · $2.99</span></div><a href="https://www.amazon.com/dp/B0HWZ5GVVB" target="_blank" rel="noopener">Amazon에서 보기</a></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 359672 · 도서번호 1236864 · 정가 4,900원</span></div></div>
     </div>
     <div class="linkset" data-links="7" hidden>
-      <div class="lk"><div><span class="lk-k">Amazon KDP</span><span class="lk-v">주간 한도 해제 후 등록 예정 (12월 20일 일요일 오전 9시)</span></div></div>
+      <div class="lk"><div><span class="lk-k">Amazon KDP 전자책</span><span class="lk-v">Live · ASIN B0HTXF4NPV · $2.99</span></div><a href="https://www.amazon.com/dp/B0HTXF4NPV" target="_blank" rel="noopener">Amazon에서 보기</a></div>
       <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">승인대기 · bookKey 359234 · 도서번호 1236395 · 정가 4,900원</span></div></div>
     </div>
     <div class="linkset" data-links="8" hidden>
@@ -926,6 +952,9 @@ body{
     <a class="vp-buy" data-buy="1" href="https://www.amazon.com/dp/B0HWZNW566" target="_blank" rel="noopener" aria-label="호야와 까미의 첫 만남 아마존 종이책 구매, Paperback 9.99달러">종이책 $9.99 ↗</a>
     <a class="vp-buy" data-buy="2" href="https://www.amazon.com/dp/B0HWZLSNKG" target="_blank" rel="noopener" aria-label="호야, 용기를 내다 아마존 종이책 구매, Paperback 9.99달러" hidden>종이책 $9.99 ↗</a>
     <a class="vp-buy" data-buy="cb" href="https://www.amazon.com/dp/B0HWC8CDPY" target="_blank" rel="noopener" aria-label="호야와 친구들 컬러링북 Vol. 1 아마존 종이책 구매, Paperback 9.99달러" hidden>종이책 $9.99 ↗</a>
+    <a class="vp-buy" data-buy="3" href="https://www.amazon.com/dp/B0HXD5CFLN" target="_blank" rel="noopener" aria-label="소나무 언덕 너머 아마존 종이책 구매, Paperback 9.99달러" hidden>종이책 $9.99 ↗</a>
+    <a class="vp-buy" data-buy="6" href="https://www.amazon.com/dp/B0HWZ5GVVB" target="_blank" rel="noopener" aria-label="달님에게 보내는 편지 아마존 전자책 구매, Kindle 2.99달러" hidden>전자책 $2.99 ↗</a>
+    <a class="vp-buy" data-buy="7" href="https://www.amazon.com/dp/B0HTXF4NPV" target="_blank" rel="noopener" aria-label="호야의 작은 씨앗 아마존 전자책 구매, Kindle 2.99달러" hidden>전자책 $2.99 ↗</a>
   </header>
   <div class="vp-stage" id="vpStage">
     <div class="vp-sheet" id="vpSheet"></div>
@@ -976,19 +1005,19 @@ body{
     },
     3: {
       no:'03', ko:'소나무 언덕 너머', en:'Beyond the Pine Hill', sub:'A Story About Adventure',
-      cover:'c3.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
+      cover:'c3.jpg', stamp:'출간', tone:'live', line:'KDP 전자책·종이책 출간 · 유페이퍼 승인대기',
       desc:'소나무 언덕 너머를 향해 호야·까미와 아롱·학이 넷이 구름을 뚫고 길을 찾아가는 모험 이야기예요.',
-      meta:[['주제','모험 · A Story About Adventure'],['새 친구','아롱(Arong) 아기 꽃사슴 · 학이(Hagi) 흰 학'],['분량','22면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-12'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
+      meta:[['주제','모험 · A Story About Adventure'],['새 친구','아롱(Arong) 아기 꽃사슴 · 학이(Hagi) 흰 학'],['분량','전자책 22면 / 종이책 24면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-12'],['종이책','KDP 페이퍼백 2026-12-23 출간 · $9.99 · ISBN 9798155920892'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
       viewBtn:'책 넘기며 보기 · 22쪽', viewTitle:'03 · 소나무 언덕 너머', viewNote:'완성본 22쪽',
-      foot:'헤이즌 플립북은 2026-12-12에 교체한 최신본이에요.'
+      foot:'KDP 전자책은 2026-12-12에 Live됐고, 종이책(페이퍼백)은 2026-12-23에 Live됐어요($9.99 · ISBN 9798155920892 · 24면). 헤이즌 플립북은 2026-12-12에 교체한 최신본이에요.'
     },
     4: {
       no:'04', ko:'호야의 커다란 눈물', en:"Hoya's Big Tears", sub:'A Story About Big Feelings',
-      cover:'c4.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
+      cover:'c4.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 종이책 출간 예정 · 유페이퍼 승인대기',
       desc:'장마철, 언제나 마음과 반대로 말하는 청개구리 청이와 부딪히며 호야가 커다란 눈물을 쏟아 내는 감정 이야기예요.',
-      meta:[['주제','감정 표현 · A Story About Big Feelings'],['새 친구','청이(Cheongi) — 청개구리'],['분량','23면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-14'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
+      meta:[['주제','감정 표현 · A Story About Big Feelings'],['새 친구','청이(Cheongi) — 청개구리'],['분량','23면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-14'],['종이책','KDP 페이퍼백 출간 예정 — 2026-12-27 발행 제출'],['연계','1~4권 연계 컬러링북 — 호야와 친구들 컬러링북 Vol. 1']],
       viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'04 · 호야의 커다란 눈물', viewNote:'완성본 23쪽',
-      foot:''
+      foot:'KDP 전자책은 2026-12-14에 Live됐어요($2.99 · ASIN B0HW1LSXJG). 종이책(페이퍼백)은 KDP 주간 생성 한도가 차서 2026-12-27에 발행을 제출할 예정이라 아직 아마존에서 살 수 없어요. 유페이퍼는 판권 페이지를 보강해 다시 승인을 기다리는 중이에요.'
     },
     5: {
       no:'05', ko:'무지개를 먹고 싶은 호랑이', en:'Hoya Wants to Eat a Rainbow', sub:'A Story About Colors',
@@ -1000,19 +1029,19 @@ body{
     },
     6: {
       no:'06', ko:'달님에게 보내는 편지', en:'A Letter to the Moon', sub:'A Story About Imagination',
-      cover:'c6.jpg', stamp:'조판 완료', tone:'plate', line:'23면 조판 완료 · 등록 대기',
+      cover:'c6.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
       desc:'보름달이 뜬 초가을 밤, 호야가 아기 부엉이 부리와 달님에게 편지를 띄우는 상상력 이야기예요.',
-      meta:[['주제','상상력 · A Story About Imagination'],['새 친구','부리 — 아기 부엉이'],['분량','23면 · 8.5 × 8.5 in'],['조판','2026-12-16 정식 조판 완료']],
+      meta:[['주제','상상력 · A Story About Imagination'],['새 친구','부리 — 아기 부엉이'],['분량','23면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-20'],['조판','2026-12-16 정식 조판 완료']],
       viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'06 · 달님에게 보내는 편지', viewNote:'완성본 23쪽 · 2026-12-16 조판',
-      foot:'12월 16일 23면 정식 조판을 마쳤어요(KDP EPUB·유페이퍼 PDF). 아직 KDP·유페이퍼에 등록하기 전이에요.'
+      foot:'KDP 전자책은 2026-12-20에 Live됐어요($2.99 · ASIN B0HWZ5GVVB · 23면). 유페이퍼(bookKey 359672 · 도서번호 1236864)는 판권 페이지를 보강해 다시 승인을 기다리는 중이에요.'
     },
     7: {
       no:'07', ko:'호야의 작은 씨앗', en:"Hoya's Tiny Seed", sub:'A Story About Patience',
-      cover:'c7.jpg', stamp:'조판 완료', tone:'plate', line:'23면 조판 완료 · 유페이퍼 승인대기',
+      cover:'c7.jpg', stamp:'출간', tone:'live', line:'KDP 전자책 출간 · 유페이퍼 승인대기',
       desc:'아기 다람쥐 다람이와 함께, 작은 씨앗이 싹이 나기까지 기다리는 인내 이야기예요.',
-      meta:[['주제','인내 · A Story About Patience'],['새 친구','다람이(Daram) — 아기 다람쥐'],['분량','23면 · 8.5 × 8.5 in'],['조판','2026-12-18 정식 조판 확정']],
+      meta:[['주제','인내 · A Story About Patience'],['새 친구','다람이(Daram) — 아기 다람쥐'],['분량','23면 · 8.5 × 8.5 in'],['출간','KDP 2026-12-20'],['조판','2026-12-18 정식 조판 확정']],
       viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'07 · 호야의 작은 씨앗', viewNote:'완성본 23쪽 · 2026-12-18 조판',
-      foot:'12월 18일 조판본을 확정하고 유페이퍼에 올렸어요(승인대기 · 도서번호 1236395). KDP는 주간 한도가 풀리는 12월 20일(일) 오전 9시에 등록할 예정이에요.'
+      foot:'KDP 전자책은 2026-12-20에 Live됐어요($2.99 · ASIN B0HTXF4NPV · 23면). 유페이퍼(bookKey 359234 · 도서번호 1236395 · 정가 4,900원)는 판권 페이지를 보강해 다시 승인을 기다리는 중이에요.'
     },
     8: {
       no:'08', ko:'까미는 날고 호야는 달려요', en:'Kkami Flies, Hoya Runs', sub:'A Story About Respect',
