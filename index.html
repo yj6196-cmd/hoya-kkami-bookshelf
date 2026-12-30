@@ -13,13 +13,13 @@
   3) 조선 민화 「책거리도」의 시렁: 책·도자기·과일·붓을 나무 시렁에 올려 놓은 그림.   ← 이것
 
   고른 까닭: '나의 전용 웹서고'라는 말이 곧 책거리도의 세계다 — 서가 자체가 그림이고,
-  책은 앞표지를 보이며 시렁에 기대어 선다. 9~20권 자리는 아직 빈 책등으로 남겨 두어
+  책은 앞표지를 보이며 시렁에 기대어 선다. 11~20권 자리는 아직 빈 책등으로 남겨 두어
   스무 권이 다 찰 날을 보여 준다.
 
   바탕: 누렇게 바랜 한지(#f3e6cb) / 시렁: 감나무 결(#a2703a → #5f3a1a)
   글씨: 먹빛(#2b1f14) / 도장: 주칠(#a9331f), 청자빛(#2e5b50)·황토빛(#8a6212)은 책 상태 표시에만
   놓는 법: 두 나무 기둥 사이로 시렁이 가로로 걸리고, 책은 시렁 위에 앞표지를 보이며 서며,
-  시렁 끝 빈 자리에는 9~20권의 빈 책등 열둘이 같은 높이로 나란히 선다.
+  시렁 끝 빈 자리에는 11~20권의 빈 책등 열이 같은 높이로 나란히 선다.
 */
 
 :root{
@@ -317,9 +317,9 @@ body{
   .plank h3{ color: rgba(250,236,208,.82); }
 }
 
-/* 빈 책등 10~20 */
+/* 빈 책등 11~20 */
 .spines{
-  display:grid; grid-template-columns: repeat(11, minmax(0,1fr)); gap:4px;
+  display:grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap:4px;
   align-items:end; padding: 18px 3px 0;
 }
 .spine{
@@ -635,7 +635,7 @@ body{
   <header class="mast">
     <h1>나의 전용 웹서고 <span class="mast-seal" aria-hidden="true">윤정</span></h1>
     <p class="mast-sub">호야와 까미의 작은 세상 · 이윤정 작가의 그림동화 20권</p>
-    <p class="tally">그림동화 <b>1–7·9권 KDP 출간</b><i>·</i> <b>8권 조판 완료</b><br><b>10–20권 예정</b><br><b>1·2·3·4권 종이책 출간</b><br><b>컬러링북 Vol. 1</b> 출간<i>·</i> 1~4권 연계</p>
+    <p class="tally">그림동화 <b>1–7·9권 KDP 출간</b><i>·</i> <b>8·10권 조판 완료</b><br><b>11–20권 예정</b><br><b>1·2·3·4권 종이책 출간</b><br><b>컬러링북 Vol. 1</b> 출간<i>·</i> 1~4권 연계</p>
   </header>
 
   <div class="case" aria-label="나의 웹서고 책장">
@@ -800,10 +800,10 @@ body{
     <section class="bundle" aria-labelledby="bundleC">
       <header class="bundle-hd">
         <h2 id="bundleC">그림동화 09–12</h2>
-        <p>9권 KDP 전자책 출간 · 10~12권이 이 묶음에 차례로</p>
+        <p>9권 KDP 전자책 출간 · 10권 조판 완료 · 11~12권이 이 묶음에 차례로</p>
       </header>
 
-      <!-- 시렁 5 · 그림동화 09 -->
+      <!-- 시렁 5 · 그림동화 09–10 -->
       <div class="tier">
         <div class="row">
         <div class="slot">
@@ -818,15 +818,26 @@ body{
         </button>
         <a class="shelf-buy" href="https://www.amazon.com/dp/B0HXZ4L4MB" target="_blank" rel="noopener" aria-label="09권 내 떡 하나, 네 떡 하나 아마존 전자책 Kindle 2.99달러 구매"><span>아마존 전자책</span><b>$2.99 ↗</b></a>
         </div>
+
+        <div class="slot">
+        <button class="book" type="button" data-book="10" aria-haspopup="dialog" aria-label="10권 호야가 화산처럼 화났어요, 조판 완료, 자세히 보기">
+          <span class="cover">
+            <img src="c10.jpg" width="620" height="620" alt="" decoding="async">
+            <span class="no" aria-hidden="true">10</span>
+            <span class="stamp tone-plate" aria-hidden="true">조판 완료</span>
+          </span>
+          <span class="ko">호야가 화산처럼 화났어요</span>
+          <span class="st">23면 정식 조판 · 등록 전</span>
+        </button>
         </div>
-        <div class="plank"><h3>그림동화 09</h3></div>
+        </div>
+        <div class="plank"><h3>그림동화 09–10</h3></div>
       </div>
     </section>
 
-    <!-- 시렁 6 · 10~20권 빈 책등 -->
+    <!-- 시렁 6 · 11~20권 빈 책등 -->
     <div class="tier">
       <div class="spines" aria-hidden="true">
-        <div class="spine"><b>10</b><span>감정</span></div>
         <div class="spine"><b>11</b><span>숫자</span></div>
         <div class="spine"><b>12</b><span>문제해결</span></div>
         <div class="spine"><b>13</b><span>계절</span></div>
@@ -838,14 +849,13 @@ body{
         <div class="spine"><b>19</b><span>세계</span></div>
         <div class="spine"><b>20</b><span>행복</span></div>
       </div>
-      <div class="plank"><h3>10–20권 · 앞으로 채워질 열한 권의 자리</h3></div>
+      <div class="plank"><h3>11–20권 · 앞으로 채워질 열 권의 자리</h3></div>
     </div>
   </div>
 
   <details class="road">
-    <summary>앞으로의 11권 — 10~20권 제목과 주제 <span class="plus" aria-hidden="true">＋</span></summary>
+    <summary>앞으로의 10권 — 11~20권 제목과 주제 <span class="plus" aria-hidden="true">＋</span></summary>
     <ol>
-      <li><span class="n">10</span><b>Hoya's Big, Big Anger</b><span class="t">감정 조절</span></li>
       <li><span class="n">11</span><b>Hoya Counts the Stars</b><span class="t">숫자와 탐구</span></li>
       <li><span class="n">12</span><b>The Wind Took My Hat!</b><span class="t">문제 해결</span></li>
       <li><span class="n">13</span><b>Hoya and Kkami's Snowman</b><span class="t">계절과 창의력</span></li>
@@ -862,7 +872,7 @@ body{
 
   <footer class="foot">
     <p class="tag">Little Adventures, Big Hearts</p>
-    <p>표지를 누르면 책의 이야기와 넘겨 보기가 열려요.<br>상태는 2026년 12월 28일 기준이에요.</p>
+    <p>표지를 누르면 책의 이야기와 넘겨 보기가 열려요.<br>상태는 2026년 12월 30일 기준이에요.</p>
   </footer>
 </main>
 
@@ -938,6 +948,10 @@ body{
       <div class="lk"><div><span class="lk-k">Amazon KDP 전자책</span><span class="lk-v">출간 · ASIN B0HXZ4L4MB · $2.99 · 표지 교체 Updates in review</span></div><a href="https://www.amazon.com/dp/B0HXZ4L4MB" target="_blank" rel="noopener">Amazon에서 보기</a></div>
       <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">등록 전 — 임시저장 (미결제)</span></div></div>
     </div>
+    <div class="linkset" data-links="10" hidden>
+      <div class="lk"><div><span class="lk-k">Amazon KDP 전자책</span><span class="lk-v">등록 전 — 23면 정식 조판본 완성</span></div></div>
+      <div class="lk"><div><span class="lk-k">유페이퍼</span><span class="lk-v">등록 전 — 23면 정식 조판본</span></div></div>
+    </div>
     <div class="linkset" data-links="cb" hidden>
       <div class="lk lk-pb"><div><span class="lk-k">Amazon 종이책 · Paperback</span><span class="lk-v">출간 · ISBN 9798153092218 · $9.99</span></div><a href="https://www.amazon.com/dp/B0HWC8CDPY" target="_blank" rel="noopener">종이책 구매</a></div>
       <div class="lk"><div><span class="lk-k">유페이퍼 (A4 워크북)</span><span class="lk-v">승인대기 · 도서번호 1235699 · bookKey 358592 · 정가 4,900원</span></div></div>
@@ -991,6 +1005,7 @@ body{
     7: {kind:'strip', chunks:[['s7-1.jpg',8],['s7-2.jpg',8],['s7-3.jpg',7]], total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
     8: {kind:'strip', chunks:[['s8-1.jpg',8],['s8-2.jpg',8],['s8-3.jpg',7]], total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
     9: {kind:'strip', chunks:[['s9-1.jpg',8],['s9-2.jpg',8],['s9-3.jpg',7]], total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
+    10: {kind:'strip', chunks:[['s10-1.jpg',8],['s10-2.jpg',8],['s10-3.jpg',7]], total:23, ar:1, labels:["앞표지","p1","p2","p3","p4–5","p6–7","p8–9","p10–11","p12–13","p14–15","p16–17","p18–19","p20–21","p22–23","p24–25","p26–27","p28–29","p30–31","p32","p33","p34","p35","뒤표지"]},
     cb: {kind:'strip', chunks:[['scb-1.jpg',8]], total:8, ar:780/1103, labels:["앞표지","사용 안내","차례","01 호야","02 까미","03 투리","04 아롱","05 학이"]}
   };
 
@@ -1066,6 +1081,14 @@ body{
       meta:[['주제','나눔 · A Story About Sharing'],['새 친구','곰이(Gomi) — 아기 곰 (토비·다람이 재등장)'],['분량','23면 · 8.5 × 8.5 in'],['출간','KDP 전자책 2026-12-28 출간 · $2.99 · ASIN B0HXZ4L4MB'],['표지','2026-12-28 펴낸곳 수정본으로 교체 제출 — 반영 심사 중(Updates in review)'],['조판','2026-12-26 정식 조판 (원고 v1.6 · 「꼬르륵」 수정 반영) · 2026-12-28 영어 6곳 수정']],
       viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'09 · 내 떡 하나, 네 떡 하나', viewNote:'완성본 23쪽 · 2026-12-28 최종 수정판',
       foot:'2026-12-26 「꾸르륵」을 「꼬르륵」으로 고친 원고 v1.6으로 다시 조판한 23면이에요. 2026-12-28 KDP 전자책으로 출간됐어요($2.99 · ASIN B0HXZ4L4MB). 같은 날 새 표지(펴낸곳)로 교체 제출해 표지 반영은 Updates in review(심사 중) 상태예요. 유페이퍼는 임시저장만 해 둔 상태(미결제)예요. 웹서고 플립북에는 2026-12-28 영어 권고 6곳(p2 · p18-19 · p32~34)까지 고친 최신 조판본을 실었어요.'
+    },
+    10: {
+      no:'10', ko:'호야가 화산처럼 화났어요', en:"Hoya's Big, Big Anger", sub:'A Story About Big Feelings',
+      cover:'c10.jpg', stamp:'조판 완료', tone:'plate', line:'23면 정식 조판 완료 · KDP·유페이퍼 등록 전',
+      desc:'한여름 언덕에서 높은 돌탑을 쌓던 호야는 탑이 와르르 무너지자 화산처럼 부글부글 화가 나요. 까미가 “같이 숨 쉬자”며 숨을 고르는 법을 알려 주고, 아기 매미(Maemi)와 함께 다시 돌탑을 쌓으며 커다란 마음을 가라앉히는 감정 조절 이야기예요.',
+      meta:[['주제','감정 조절 · A Story About Big Feelings'],['새 친구','매미(Maemi) — 아기 매미'],['도판','p32 호작도(건희4071) · p33 《연화도8곡병》(건희4067) · p34 《꽃과 풀벌레》(본관2382) — 국립중앙박물관 · 공공누리 제1유형'],['분량','23면 · 8.5 × 8.5 in'],['조판','2026-12-29 정식 조판 완료 (원고 v1.1 · 영어 401단어 · 미국식 영어 · p18-19 얼룩 복원 · 판권 출간일 2026년 12월 29일)'],['등록','KDP·유페이퍼 등록 전 — 23면 정식 조판본 준비 완료']],
+      viewBtn:'책 넘기며 보기 · 23쪽', viewTitle:'10 · 호야가 화산처럼 화났어요', viewNote:'완성본 23쪽 · 2026-12-29 정식 조판본 (원고 v1.1)',
+      foot:'2026-12-29 원고 v1.1로 23면 정식 조판을 마쳤어요. 조판 전 검수 권고 5곳(★1 p20-21 · ★2 p6-7 · ★4·★5 도판 캡션 · ★6 p28-29)과 p18-19의 분홍 얼룩 복원(G1)을 반영하고, ★3 「후두둑」은 그대로 두었어요. 판권 출간일은 2026년 12월 29일이지만, 아직 KDP·유페이퍼에는 등록 전이에요.'
     },
     cb: {
       no:'컬러링북 Vol. 1 · 1~4권 연계', ko:'호야와 친구들 컬러링북 Vol. 1', en:'Hoya & Friends', sub:'Together with Mom, Coloring Korean Folk Tales',
